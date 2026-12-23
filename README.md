@@ -16,7 +16,7 @@ Trainer ────┘
 
 ## What you need
 
-- A Mac with Bluetooth, close to the bike
+- A Mac with Bluetooth and macOS 12.3 or newer, close to the bike
 - A Zwift Ride
 - A Wahoo KICKR trainer
 - SYSTM on another device, such as an iPad
