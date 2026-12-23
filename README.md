@@ -19,7 +19,7 @@ Trainer ────┘
 - A Mac with Bluetooth and macOS 12.3 or newer, close to the bike
 - A Zwift Ride
 - A Wahoo KICKR trainer
-- SYSTM on another device, such as an iPad
+- SYSTM on another device, such as an iPad ([other apps](docs/other-apps.md) may work too)
 
 Tested with a first-generation KICKR CORE and SYSTM on an iPad. Other KICKR models may work but are untested. If you try one, please [open an issue](https://github.com/jwellner/ridegears/issues) and say how it went.
 
@@ -70,6 +70,7 @@ Something not working? See [Troubleshooting](docs/troubleshooting.md).
 
 ## More
 
+- [Using other apps than SYSTM](docs/other-apps.md)
 - [How it works](docs/how-it-works.md)
 - [Developing and testing](docs/development.md)
 
