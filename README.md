@@ -25,7 +25,21 @@ Tested with a first-generation KICKR CORE and SYSTM on an iPad. Other KICKR mode
 
 ## Install
 
-There is no ready-made download. You build the app on your own Mac with one command.
+1. Download the app for your Mac. Not sure which one you need? Look under **Apple menu, About This Mac**.
+   - [**Apple silicon**](https://github.com/jwellner/ridegears/releases/latest/download/Ridegears-Apple-silicon.zip) (chip M1 or newer)
+   - [**Intel**](https://github.com/jwellner/ridegears/releases/latest/download/Ridegears-Intel.zip)
+2. Unzip it and drag **Ridegears** to your Applications folder.
+3. Open it. The first time, macOS blocks it, because the app isn't registered with Apple (that takes a paid developer account). To allow it:
+   1. Click **Done** in the warning.
+   2. Go to **System Settings, Privacy & Security** and scroll down to the message about Ridegears.
+   3. Click **Open Anyway** and confirm.
+4. Click **Allow** when it asks for Bluetooth.
+
+**To update**, quit the app, download the new version and replace the old one. macOS will ask you to allow it again.
+
+### Or build it yourself
+
+An app you build on your own Mac opens without that warning.
 
 1. Open **Terminal** and install Apple's command line tools, if you don't have them yet:
    ```bash
@@ -37,11 +51,9 @@ There is no ready-made download. You build the app on your own Mac with one comm
    cd ridegears
    ./build-app.sh
    ```
-3. The app opens by itself. Click **Allow** when it asks for Bluetooth.
+3. The app opens by itself. Click **Allow** when it asks for Bluetooth. You'll find it in the Applications folder inside your home folder.
 
-Ridegears is now in the Applications folder inside your home folder. Drag it to the Dock to keep it handy.
-
-**To update**, quit the app, then run `git pull` and `./build-app.sh` in the same folder.
+To update, quit the app, then run `git pull` and `./build-app.sh` in the same folder.
 
 ## Ride
 

@@ -5,6 +5,8 @@ The line at the bottom of the window tells you what Ridegears is waiting for.
 | Problem | Try this |
 |---|---|
 | Shifting does nothing | Check that KICKR GE is set to **Level** in SYSTM, not ERG. If it is, choose **Alternative** under Settings, Gear method. |
+| macOS won't open the app | Follow step 3 under [Install](../README.md#install). |
+| Nothing is found after an update | In System Settings, Privacy & Security, Bluetooth, turn Ridegears off and on again. Then reopen the app. |
 | Trainer isn't found | Pedal to wake it. Close Zwift and the Wahoo app on every device. If that doesn't help, unplug the trainer for 10 seconds. |
 | Zwift Ride isn't found | Press a button on the handlebar. Close Zwift and Zwift Companion. |
 | KICKR GE isn't in SYSTM | Wait until the Trainer light is green, then close SYSTM completely and open it again. It may be listed under your Mac's name. |

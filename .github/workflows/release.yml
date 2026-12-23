@@ -1,0 +1,62 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {runner: macos-latest, name: Apple-silicon, arch: arm64}
+          - {runner: macos-15-intel, name: Intel, arch: x86_64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check that the tag matches the app's version
+        run: grep -qx "VERSION = \"$GITHUB_REF_NAME\"" ridegears.py
+      - run: python -m unittest discover tests
+      - run: ./build-app.sh --build-only
+      - name: Zip
+        run: ditto -c -k --keepParent dist/Ridegears.app Ridegears-${{ matrix.name }}.zip
+      - name: Unzip it as a user would, then open it
+        run: |
+          ditto -x -k Ridegears-${{ matrix.name }}.zip try
+          app=try/Ridegears.app
+          codesign --verify --deep --strict "$app"
+          lipo -archs "$app/Contents/MacOS/Ridegears" | grep -w ${{ matrix.arch }}
+          echo "Needs macOS: $(find "$app" -type f \( -name '*.so' -o -name '*.dylib' -o -name Python -o -name Ridegears \) -exec otool -l {} + | awk '/minos/ {print $2}' | sort -V | tail -1)"
+          "$app/Contents/MacOS/Ridegears" > app.txt 2>&1 &
+          pid=$!
+          sleep 20
+          cat app.txt ~/Library/Logs/Ridegears/ridegears.log
+          kill -0 $pid
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: Ridegears-*.zip
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          **Which download?** Apple silicon is for Macs with an M1 chip or newer. Intel is for older Macs.
+
+          The first time, macOS blocks the app because it isn't registered with Apple. [Here's how to open it](https://github.com/jwellner/ridegears#install).
+          NOTES
+          gh release create "$GITHUB_REF_NAME" Ridegears-*.zip --repo "$GITHUB_REPOSITORY" --title "Ridegears $GITHUB_REF_NAME" --notes-file notes.md --generate-notes

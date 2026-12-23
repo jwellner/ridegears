@@ -21,7 +21,7 @@ import threading
 import time
 import uuid as uuidlib
 
-VERSION = "v6"
+VERSION = "v1.0.0"
 log = logging.getLogger("ridegears")
 
 
