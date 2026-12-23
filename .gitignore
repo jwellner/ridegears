@@ -1,0 +1,8 @@
+.venv/
+.venv-app/
+__pycache__/
+build/
+dist/
+build.log
+*.log
+.DS_Store

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ridegears</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eceeed; --ink: #16191b;
+  --soft: #59615f; --tooth: #c3c9c7;
+  --panel: #ffffff; --orange: #e2510a;
+  --good: #1d8450;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #16191b; --ink: #f1f3f2; --soft: #9aa3a1; --tooth: #363d3f; --panel: #22272a; --orange: #ff7a2f; --good: #4cc38a; } }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: clamp(10px, 2.4vh, 28px);
+  padding: clamp(16px, 3vh, 36px) clamp(20px, 3.4vw, 56px); user-select: none; -webkit-user-select: none; cursor: default; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 22px; }
+.link { display: flex; align-items: center; gap: 8px; color: var(--soft); }
+.link i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--soft); }
+.link.on { color: var(--ink); } .link.on i { background: var(--good); border-color: var(--good); }
+#open { margin-left: auto; padding: 6px 12px; border-radius: 8px; background: var(--panel); }
+
+main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 4vw; min-height: 0; }
+.gear { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 40px); }
+#gear { font-size: min(50vh, 27vw); line-height: .84; font-weight: 700; letter-spacing: -.05em; min-width: 1.12em;
+  text-align: center; font-variant-numeric: tabular-nums; transition: color .2s; }
+.steps { display: grid; gap: 10px; }
+.steps button { width: clamp(44px, 6vw, 72px); aspect-ratio: 1; border-radius: 12px; background: var(--panel); display: grid; place-items: center; }
+.steps button:active { background: var(--tooth); }
+.steps svg { width: 42%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+dl { display: grid; gap: clamp(8px, 3vh, 36px); }
+dt { color: var(--soft); font-size: clamp(14px, 2.6vh, 22px); }
+dd { font-size: min(19vh, 10.5vw); line-height: .95; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dd small { font-size: .3em; font-weight: 500; letter-spacing: 0; color: var(--soft); margin-left: .25em; }
+
+#ladder { display: flex; align-items: flex-end; gap: clamp(3px, .55vw, 9px); height: clamp(40px, 11vh, 120px); }
+#ladder i { flex: 1; border-radius: 3px 3px 0 0; background: var(--tooth); transition: background .15s; }
+#ladder i.now { background: var(--orange); }
+.held #gear { color: var(--soft); } .held #ladder i.now { background: var(--soft); }
+
+#tip { font-size: clamp(15px, 2.7vh, 22px); min-height: 1.4em; color: var(--soft); }
+#tip b { color: var(--ink); font-weight: 600; }
+
+dialog { margin: auto; width: min(420px, 90vw); max-height: 92vh; overflow: auto; border: 0; border-radius: 14px; padding: 22px 24px; background: var(--panel); color: var(--ink); box-shadow: 0 18px 60px #0006; }
+dialog::backdrop { background: #0007; }
+h2 { font-size: 19px; margin-bottom: 14px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 0; }
+.row input { width: 76px; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--tooth); background: var(--bg); text-align: right; font-variant-numeric: tabular-nums; }
+fieldset { border: 0; padding: 0; margin-top: 10px; } legend { padding: 0; margin-bottom: 4px; }
+fieldset label { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; } input[type=radio] { accent-color: var(--orange); }
+.note { color: var(--soft); font-size: 13px; margin-top: 6px; }
+.end { display: flex; justify-content: space-between; margin-top: 18px; }
+.end button { padding: 7px 14px; border-radius: 8px; background: var(--bg); } .end .go { background: var(--ink); color: var(--panel); }
+@media (max-height: 470px) { #ladder { height: 32px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<body>
+<header>
+  <span class="link" id="l-ride"><i></i>Zwift Ride</span>
+  <span class="link" id="l-trainer"><i></i>Trainer</span>
+  <span class="link" id="l-systm"><i></i>SYSTM</span>
+  <button id="open">Settings</button>
+</header>
+<main>
+  <div class="gear">
+    <div id="gear" role="status" aria-label="Gear">–</div>
+    <div class="steps">
+      <button id="up" aria-label="Harder gear"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 8 8"/></svg></button>
+      <button id="down" aria-label="Easier gear"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button>
+    </div>
+  </div>
+  <dl>
+    <div><dt>Power</dt><dd><span id="watts">–</span><small>W</small></dd></div>
+    <div><dt>Cadence</dt><dd><span id="cadence">–</span><small>rpm</small></dd></div>
+  </dl>
+</main>
+<div id="ladder" aria-hidden="true"></div>
+<p id="tip">Starting…</p>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <div class="row"><label for="chainring">Chainring teeth (front)</label><input id="chainring" type="number" min="20" max="70"></div>
+  <div class="row"><label for="cog">Cog teeth (rear)</label><input id="cog" type="number" min="9" max="40"></div>
+  <p class="note">Count the teeth if every gear feels too heavy or too light.</p>
+  <fieldset><legend>Gear method</legend>
+    <label><input type="radio" name="method" value="wheel">Standard</label>
+    <label><input type="radio" name="method" value="sim">Alternative</label>
+  </fieldset>
+  <p class="note">Use Alternative only if shifting does nothing in Level mode.</p>
+  <div class="end"><button id="copy">Copy log</button><button id="done" class="go">Done</button></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+let api, last = {};
+
+function tip(s) {
+  if (s.crashed) return "Ridegears ran into a problem. <b>Copy the log</b> in Settings, then quit and open the app again.";
+  if (s.problem === "denied") return "Bluetooth is blocked. <b>Allow Ridegears</b> in System Settings, Privacy & Security, Bluetooth, then reopen the app.";
+  if (s.problem === "off") return "Bluetooth is off. <b>Turn it on</b> in Control Center.";
+  if (!s.trainer) return "Looking for your trainer. <b>Pedal to wake it</b>, and close the Zwift and Wahoo apps.";
+  if (!s.ride) return "Looking for your Zwift Ride. <b>Press any button</b> on the handlebar.";
+  if (s.problem === "broadcast") return "This Mac can’t announce itself to SYSTM. <b>Turn Bluetooth off and on</b>, then reopen the app.";
+  if (!s.systm) return "Ready. In SYSTM, open Devices and <b>connect KICKR GE</b>.";
+  if (s.mode === "erg") return `ERG is holding <b>${s.target} W</b>. Choose Level in SYSTM to use your gears.`;
+  return "Level mode. <b>Your gears are active.</b>";
+}
+
+function draw(s) {
+  if (s.ratios && !$("ladder").children.length) {
+    const max = Math.max(...s.ratios);
+    for (const r of s.ratios) $("ladder").append(Object.assign(document.createElement("i"), {style: `height:${12 + 88 * r / max}%`}));
+  }
+  for (const k of ["ride", "trainer", "systm"]) $("l-" + k).classList.toggle("on", !!s[k]);
+  if (s.gear !== last.gear) {
+    $("gear").textContent = s.gear ?? "–";
+    [...$("ladder").children].forEach((b, i) => b.classList.toggle("now", i + 1 === s.gear));
+  }
+  $("watts").textContent = s.trainer ? s.watts : "–";
+  $("cadence").textContent = s.trainer ? s.cadence : "–";
+  document.body.classList.toggle("held", s.mode === "erg");
+  const t = tip(s);
+  if (t !== last.tip) $("tip").innerHTML = t;
+  last = {...s, tip: t};
+}
+
+async function poll() {
+  try { draw(await api.state()); } catch (e) { draw({crashed: true}); }
+  setTimeout(poll, 150);
+}
+const shift = step => api && !$("settings").open && api.shift(step);
+$("up").onclick = () => shift(1);
+$("down").onclick = () => shift(-1);
+addEventListener("keydown", e => {
+  if ($("settings").open) return;
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); shift(e.key === "ArrowUp" ? 1 : -1); }
+});
+
+function fill(v) {
+  $("chainring").value = v.chainring; $("cog").value = v.cog;
+  document.querySelector(`[name=method][value=${v.method}]`).checked = true;
+}
+$("open").onclick = async () => { fill(await api.settings()); $("copy").textContent = "Copy log"; $("settings").showModal(); };
+$("settings").onchange = async () => fill(await api.save({chainring: $("chainring").value, cog: $("cog").value,
+  method: document.querySelector("[name=method]:checked").value}));
+$("done").onclick = () => $("settings").close();
+$("copy").onclick = async () => { $("copy").textContent = await api.copy_log() ? "Copied" : "Couldn’t copy"; };
+
+function start() { if (!api) { api = window.pywebview.api; poll(); } }
+if (window.pywebview?.api?.state) start(); else addEventListener("pywebviewready", start);
+</script>
+</body>
+</html>
